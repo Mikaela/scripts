@@ -5,7 +5,6 @@
 # https://github.com/orgs/Homebrew/discussions/1282#discussioncomment-1281288
 
 if [ -d /var/roothome ]; then
-	set -x
 	export LC_ALL=C.utf8
 
 	if ! hash xdg-user-dir 2> /dev/null; then
@@ -28,7 +27,6 @@ if [ -d /var/roothome ]; then
 	fi
 
 	/home/linuxbrew/.linuxbrew/bin/brew2 $@
-	set +x
 else
 	/home/linuxbrew/.linuxbrew/bin/brew $@
 fi
