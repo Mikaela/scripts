@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-set -x
 
 # This is yet another script to enable my laziness.
 
@@ -14,9 +13,11 @@ fi
 
 # Functions enable me to be even more lazy
 _flatpak-install() {
+	echo "Installing or updating $@"
 	flatpak install --or-update --assumeyes --noninteractive $@
 }
 _flatpak-uninstall() {
+	echo "Uninstalling $@"
 	flatpak uninstall --assumeyes --noninteractive $@
 }
 
@@ -87,5 +88,3 @@ if [ -f ./flatpakifier.bash ]; then
 	sleep 15
 	./flatpakifier.bash
 fi
-
-set +x
