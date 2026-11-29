@@ -16,6 +16,9 @@ fi
 _flatpak-install() {
 	flatpak install --or-update --assumeyes --noninteractive $@
 }
+_flatpak-uninstall() {
+	flatpak uninstall --assumeyes --noninteractive $@
+}
 
 # Remember! These are installed from KDE Nightly apps already!
 # Haruna, NeoChat, Konversations, Itinerary, KColorChooser, KCharSelect, KTimeTracker, KWeather, Plasma-Camera
@@ -53,10 +56,18 @@ _flatpak-install flathub com.heroicgameslauncher.hgl com.valvesoftware.Steam com
 sleep 3
 
 # General
-_flatpak-install flathub com.calibre_ebook.calibre com.github.wwmm.easyeffects com.nextcloud.desktopclient.nextcloud com.rafaelmardojai.Blanket de.haeckerfelix.Shortwave me.kozec.syncthingtk org.fedoraproject.MediaWriter org.gnome.eog org.kde.elisa org.kde.kate org.kde.kcalc org.kde.kolourpaint org.kde.krdc org.pulseaudio.pavucontrol org.kde.okular org.qbittorrent.qBittorrent
+_flatpak-install flathub com.calibre_ebook.calibre com.github.wwmm.easyeffects com.nextcloud.desktopclient.nextcloud com.rafaelmardojai.Blanket de.haeckerfelix.Shortwave me.kozec.syncthingtk org.fedoraproject.MediaWriter org.gnome.eog org.kde.elisa org.kde.kate org.kde.kcalc org.kde.kolourpaint org.kde.krdc org.pulseaudio.pavucontrol org.qbittorrent.qBittorrent
 
 # Office
 _flatpak-install flathub org.kde.skanpage org.libreoffice.LibreOffice org.libreoffice.LibreOffice.BundledExtension.Voikko org.gnome.glabels-3
+if [ ! -f /usr/bin/okular ]; then
+	_flatpak-install org.kde.okular
+else
+	if command -v org.kde.okular > /dev/null 2>&1; then
+		echo "Two instances of Okular of found, uninstalling flatpak version to reduce FINEID confusion."
+		_flatpak-uninstall org.kde.okular
+	fi
+fi
 
 # YouTube
 echo "YouTube: likely through Firefox & uBlock Origin or already installed through nightlies"
