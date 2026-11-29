@@ -13,7 +13,7 @@ if [ -d /var/roothome ]; then
 	fi
 
 	if [ -f "$(xdg-user-dir RUNTIME)/.brew.$(date -I)" ]; then
-		echo "Homebrew has been patched today. If this is wrong, rm $(xdg-user-dir RUNTIME)/.brew.$(date -I)"
+		printf "\360\237\233\210 Homebrew has been patched today. If this is wrong, rm $(xdg-user-dir RUNTIME)/.brew.$(date -I)\n"
 	else
 		if [ ! -d "/home/linuxbrew/.linuxbrew" ]; then
 			echo "Homebrew not found."
