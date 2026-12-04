@@ -25,7 +25,7 @@ if [ -d /var/roothome ]; then
 		cp /home/linuxbrew/.linuxbrew/bin/brew /home/linuxbrew/.linuxbrew/bin/brew2
 		sed -i 's/pwd\ \-P/pwd/g' /home/linuxbrew/.linuxbrew/bin/brew2
 		touch "$MARKER"
-		printf "\360\237\233\210 Homebrew has been patched now.\n\n"
+		printf "\360\237\233\210 Homebrew is now patched.\n\n"
 	fi
 
 	/home/linuxbrew/.linuxbrew/bin/brew2 $@
