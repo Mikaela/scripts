@@ -15,6 +15,11 @@ if command -v lsb_release > /dev/null 2>&1; then
 fi
 
 # if command -v checks that the command exists
+if command -v dpkg > /dev/null 2>&1; then
+	# In case dpkg was interrupted previously, configure packages.
+	dpkg --configure -a
+fi
+
 if command -v apt-get > /dev/null 2>&1; then
 	# I am not sure if -y here even does anything, at least it won't work for
 	# accepting suite changes for Debian when testing becomes stable.
@@ -31,9 +36,11 @@ if command -v apt-get > /dev/null 2>&1; then
 	apt-get "$@" autoremove
 fi
 
-if command -v dpkg > /dev/null 2>&1; then
-	# In case dpkg was interrupted previously, configure packages.
-	dpkg --configure -a
+# For when apt-get reports to not install some updates, which doesn't bother
+# aptitude for some reason
+if command -v aptitude > /dev/null 2>&1; then
+	aptitude -y update
+	aptitude "$@" upgrade
 fi
 
 # Enables Fedora third party repositories if not enabled, otherwise quiet.
