@@ -57,12 +57,12 @@ _flatpak-install flathub com.heroicgameslauncher.hgl com.valvesoftware.Steam com
 sleep 3
 
 # General
-_flatpak-install flathub com.calibre_ebook.calibre com.github.wwmm.easyeffects com.nextcloud.desktopclient.nextcloud com.rafaelmardojai.Blanket de.haeckerfelix.Shortwave me.kozec.syncthingtk org.fedoraproject.MediaWriter org.gnome.eog org.kde.elisa org.kde.kate org.kde.kcalc org.kde.kolourpaint org.kde.krdc org.pulseaudio.pavucontrol org.qbittorrent.qBittorrent
-#TODO
-_flatpak-install flathub it.mijorus.gearlever
+_flatpak-install flathub com.calibre_ebook.calibre com.github.wwmm.easyeffects com.nextcloud.desktopclient.nextcloud com.rafaelmardojai.Blanket de.haeckerfelix.Shortwave it.mijorus.gearlever me.kozec.syncthingtk org.fedoraproject.MediaWriter org.gnome.eog org.gnome.gThumb org.kde.elisa org.kde.kate org.kde.kcalc org.kde.kolourpaint org.kde.krdc org.pulseaudio.pavucontrol org.qbittorrent.qBittorrent
 
 # Office
 _flatpak-install flathub org.kde.skanpage org.libreoffice.LibreOffice org.libreoffice.LibreOffice.BundledExtension.Voikko org.gnome.glabels-3
+
+# Okular belongs under office, but let's not install it if it's there already
 if [ ! -f /usr/bin/okular ]; then
 	_flatpak-install org.kde.okular
 else
