@@ -27,12 +27,12 @@ else
 	# If syncplay doesn't exist, get it
 	if [ ! -d "$HOME/src/github.com/syncplay" ]; then
 		mkdir -p ~/src/github.com/syncplay/syncplay
-		printf "\360\237\233\210 Installing Syncplay,,,\n"
+		printf "\360\237\233\210 Installing Syncplay...\n"
 		git clone https://github.com/syncplay/syncplay.git ~/src/github.com/syncplay/syncplay || exit
 		mkdir -p ~/src/github.com/syncplay/syncplay/venv
 	else
 		# In this case Syncplay does exist, let's upgrade it
-		printf "\360\237\233\210 Updating Syncplay,,,\n"
+		printf "\360\237\233\210 Updating Syncplay...\n"
 		cd ~/src/github.com/syncplay/syncplay || exit
 		git pull || exit
 		mkdir -p venv
@@ -51,7 +51,7 @@ else
 
 	# pip will complain if it has updates available, so it must be updated
 	# and the syncplay requirements should be up-to-date too.
-	printf "\360\237\233\210 Updating pip and Syncplay dependencies,,,\n"
+	printf "\360\237\233\210 Updating pip and Syncplay dependencies...\n"
 	pip3 install pip --upgrade
 	pip3 install -r requirements.txt --upgrade
 	pip3 install -r requirements_gui.txt --upgrade
